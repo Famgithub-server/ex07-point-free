@@ -1,13 +1,26 @@
-join :: ([a], [a]) -> [a]
-join (a, []) = a
-join ([], b) = b
-join ((a : as), b) = a : join (as, b)
+zipper' :: [a] -> [b] -> [(a, b)]
+zipper' _ [] = []
+zipper' [] _ = []
+zipper' (a : as) (b : bs) = (a, b) : zipper' as bs
 
-zipper :: ([a], [b]) -> [(a, b)]
-zipper (_, []) = []
-zipper ([], _) = []
-zipper (a : as, b : bs) = (a, b) : zipper (as, bs)
+-- type of zipper'
+-- zipper' :: [a] -> [b] -> [(a, b)]
+--
+-- type of zipper' []
+-- zipper' [] :: [b] -> [(a, b)]
 
-rev :: [a] -> [a]
-rev [] = []
-rev (a : as) = join (rev as, [a])
+fac :: Integer -> Integer
+fac 0 = 1
+fac n = n * fac (n - 1)
+
+-- type of fac
+-- fac :: Integer -> Integer
+--
+-- this code is not safe
+--
+-- when is it not safe?
+-- 1) Negative integers
+-- 2) Stack Overflow
+--
+-- What should you do to make it safer?
+-- Input Validation
