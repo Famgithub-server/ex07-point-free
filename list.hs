@@ -19,8 +19,8 @@ fac n = n * fac (n - 1)
 -- this code is not safe
 --
 -- when is it not safe?
--- 1) Negative integers
--- 2) Stack Overflow
+-- 1) Negative integers -> Infinite recursion
+-- 2) Large positive integers -> Stack Overflow
 --
 -- What should you do to make it safer?
 -- Input Validation
