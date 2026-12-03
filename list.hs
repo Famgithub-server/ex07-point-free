@@ -1,35 +1,52 @@
-join :: ([a], [a]) -> [a]
-join ([], b) = b
-join ((a : as), b) = a : join (as, b)
+list_map :: (t -> a) -> [t] -> [a]
+list_map _ [] = []
+list_map f (x : xs) = f x : list_map f xs
 
-rev :: [a] -> [a]
-rev [] = []
-rev (a : as) = join (rev as, [a])
+-- what's the type of list_map?
+-- list_map :: (t -> a) -> [t] -> [a]
 
--- how long does join take?
--- O(m)
+-- test cases for list_map
 
--- how long does your rev take to compute the reverse of a list
--- O(n^2)
--- ในแต่ละครั้งจะเรียก rev พร้อมกับดึงออกไป 1 ตัว ทำให้เป็นจำนวน n ครั้งและเรียก rev n-1 ครั้ง ทำให้เป็น  O(n^2)
---
--- are you satisfied with the running time?
--- ไม่, ใช้ : เพื่อเอามาต่อข้างหน้าแทน ทำให้เป็น O(n)
+-- list_map odd [1,2,3,4,5]
+-- [True,False,True,False,True]
 
-fib :: (Integral a) => a -> a
-fib n
-  | n == 0 = 0
-  | n == 1 = 1
-  | n > 1 = fib (n - 1) + fib (n - 2)
-  | otherwise = error "Invalid number"
+-- list_map even [1,2,3,4,5]
+-- [False,True,False,True,False]
 
--- what's the type of your fib?
--- fib :: (Integral a) => a -> a
+-- list_map (*5) [3..10]
+-- [15,20,25,30,35,40,45,50]
 
--- how long does your fib take to compute fib n?
--- O(2^n)
--- หาได้ค่า fib(n) จาก fib(n-1) + fib(n-2) และจาก fib(n-1) จาก fib(n-2) + fib(n-3)
--- ทำให้เป็นแบบทวีคูณเรื่อยๆ จึงเป็น O(2^n)
+-- can you use tail recursion?
+list_map' :: (t -> a) -> [t] -> [a]
+list_map' _ [] = []
+list_map' f x = list_map_aux f x []
+  where
+    list_map_aux :: (t -> a) -> [t] -> [a] -> [a]
+    list_map_aux _ [] y = rev' y
+    list_map_aux f (x : xs) y = list_map_aux f xs (f x : y)
 
--- are you satisfied with the running time?
--- ไม่, O(2^n) ใช้เวลานานเกินไป ทำ infinite list คล้ายๆใน slide
+zipper :: [a] -> [b] -> [(a, b)]
+zipper [] _ = []
+zipper _ [] = []
+zipper x y = aux x y []
+  where
+    aux :: [a] -> [b] -> [(a, b)] -> [(a, b)]
+    aux [] _ res = rev' res
+    aux _ [] res = rev' res
+    aux (x : xs) (y : ys) res = aux xs ys ((x, y) : res)
+
+fibs :: [Integer]
+fibs = 0 : 1 : zipWith (+) fibs (tail_ fibs)
+
+-- helper
+tail_ :: [t] -> [t]
+tail_ [] = []
+tail_ (x : xs) = xs
+
+rev' :: [a] -> [a]
+rev' [] = []
+rev' (x : xs) = aux xs [x]
+  where
+    aux :: [a] -> [a] -> [a]
+    aux [] res = res
+    aux (x : xs) res = aux xs (x : res)
