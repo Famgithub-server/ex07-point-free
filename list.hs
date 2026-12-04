@@ -34,13 +34,9 @@ zipper x y = aux x y []
     aux (x : xs) (y : ys) res = aux xs ys ((x, y) : res)
 
 fibs :: [Integer]
-fibs = 0 : 1 : zipWith (+) fibs (tail_ fibs)
+fibs = 0 : 1 : zipWith (+) fibs (tail fibs)
 
 -- helper
-tail_ :: [t] -> [t]
-tail_ [] = []
-tail_ (x : xs) = xs
-
 rev' :: [a] -> [a]
 rev' [] = []
 rev' (x : xs) = aux xs [x]
