@@ -26,8 +26,6 @@ list_map' f x = list_map_aux f x []
     list_map_aux f (x : xs) y = list_map_aux f xs (f x : y)
 
 zipper :: [a] -> [b] -> [(a, b)]
-zipper [] _ = []
-zipper _ [] = []
 zipper x y = aux x y []
   where
     aux :: [a] -> [b] -> [(a, b)] -> [(a, b)]
