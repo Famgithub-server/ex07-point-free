@@ -3,7 +3,9 @@ filter_concat _ [] = []
 filter_concat p (x : xs) = if p x then x ++ filter_concat p xs else filter_concat p xs
 
 -- what's the type of filter_concat?
--- filter_concat :: ([t] -> Bool) -> [[t]] -> [t] can you avoid recursion in your definition?
+-- filter_concat :: ([t] -> Bool) -> [[t]] -> [t]
+
+-- can you avoid recursion in your definition?
 -- Yes, by using functions in Prelude such as filter_concat p x = concat $ filter p x
 
 take_while :: (t -> Bool) -> [t] -> [t]
