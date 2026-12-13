@@ -1,26 +1,10 @@
-filter_concat :: ([t] -> Bool) -> [[t]] -> [t]
-filter_concat _ [] = []
-filter_concat p (x : xs) = if p x then x ++ filter_concat p xs else filter_concat p xs
+-- write this function in point-free style
+-- contains1 = any . (<)
 
--- what's the type of filter_concat?
--- filter_concat :: ([t] -> Bool) -> [[t]] -> [t]
+-- contains2 = flip (any . (<))
 
--- can you avoid recursion in your definition?
--- Yes, by using functions in Prelude such as
+len_comp :: (Num a) => [t] -> a
+len_comp x = sum [1 | _ <- x]
 
-filter_concat' :: ([t] -> Bool) -> [[t]] -> [t]
-filter_concat' _ [] = []
-filter_concat' p x = concat $ filter p x
-
-take_while :: (t -> Bool) -> [t] -> [t]
-take_while _ [] = []
-take_while p (s : ss) = if p s then s : take_while p ss else []
-
--- what's the type of take_while?
--- take_while :: (t -> Bool) -> [t] -> [t]
-
--- rewrite (\l -> length l < 3) as an anonymous function without using lambda expressions (< 3) . length
--- (<3) . length
-
--- what's the type of your answer?
--- (<3) . length :: Foldable t => t a -> Bool
+-- rewrite [(x,y) | x <- [2,3,5], y <- [1,2,4], even $ x+y] without using list comprehension
+-- filter (even . uncurry (+)) (concat (map (flip map [1, 2, 4]) (map (,) [2, 3, 5])))
